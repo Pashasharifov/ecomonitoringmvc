@@ -1,0 +1,24 @@
+deploy:
+  stage: deploy
+  only:
+  - main
+  tags:
+  - azintelecom
+  script:
+  - ssh -T webserver sudo eco deploy ecomon-mvc
+deploy-testserver:
+  stage: deploy
+  only:
+    - test
+  tags:
+    - testserver
+  script:
+    - ssh -T testserver sudo eco deploy ecomon-mvc
+deploy-pentest:
+  stage: deploy
+  only:
+    - pentest
+  tags:
+    - pentest
+  script:
+    - ssh -T pentest sudo eco deploy ecomon-mvc
